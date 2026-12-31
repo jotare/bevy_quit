@@ -1,0 +1,41 @@
+name: bevy_quit CI
+
+on:
+  push:
+    branches:
+    - main
+  pull_request:
+    branches:
+    - main
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: Swatinem/rust-cache@v2
+
+    - name: Check format
+      run: cargo fmt --check
+
+    - name: Install Linux dependencies
+      shell: bash
+      if: ${{ runner.os == 'linux' }}
+      run: >
+        sudo apt-get update
+
+        sudo apt-get install --no-install-recommends
+        libasound2-dev
+        libudev-dev
+        libwayland-dev
+
+    - name: Build
+      run: cargo build
+
+    - name: Run clippy
+      run: cargo clippy
