@@ -12,8 +12,7 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  build:
-
+  lint:
     runs-on: ubuntu-latest
 
     steps:
@@ -22,8 +21,15 @@ jobs:
     - name: Check format
       run: cargo fmt --check
 
-    - name: Run clippy
-      run: cargo clippy
+    - name: Install Linux dependencies
+      shell: bash
+      if: ${{ runner.os == 'linux' }}
+      run: >
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends libwayland-dev
 
     - name: Build
       run: cargo build
+
+    - name: Run clippy
+      run: cargo clippy
