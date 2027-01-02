@@ -1,6 +1,6 @@
 [package]
 name = "bevy_quit"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2021"
 authors = ["Joan Antoni <jotare>"]
 description = "Simple plugin to easily add keybinds to exit a bevy game"
